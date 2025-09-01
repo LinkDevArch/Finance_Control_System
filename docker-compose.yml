@@ -1,0 +1,50 @@
+services:
+  # Base de datos PostgreSQL
+  db:
+    image: postgres:15-alpine
+    container_name: financecontrol-db
+    environment:
+      POSTGRES_DB: financialcontrol
+      POSTGRES_USER: link_dev
+      POSTGRES_PASSWORD: 16844065Jb
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+    networks:
+      - financecontrol-network
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U link_dev -d financialcontrol"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  # Aplicación Spring Boot
+  app:
+    build: .
+    container_name: financecontrol-app
+    environment:
+      SPRING_PROFILES_ACTIVE: docker
+      DB_HOST: db
+      DB_PORT: 5432
+      DB_NAME: financialcontrol
+      DB_USERNAME: link_dev
+      DB_PASSWORD: 16844065Jb
+      JWT_SECRET: JJAHdJKAHfJ23ajdO2padjHF892JAHod9F823OJAd9AIAI2UBBAd37u
+      JWT_EXPIRATION: 86400000
+      JWT_REFRESH_EXPIRATION: 30d
+    ports:
+      - "8080:8080"
+    depends_on:
+      db:
+        condition: service_healthy
+    networks:
+      - financecontrol-network
+    restart: unless-stopped
+
+volumes:
+  postgres_data:
+
+networks:
+  financecontrol-network:
+    driver: bridge
