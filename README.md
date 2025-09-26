@@ -2,7 +2,7 @@
 
 ## Descripción
 
-Finance Control System es una aplicación web de gestión financiera personal desarrollada con Spring Boot. El sistema proporciona una solución integral para el seguimiento y control de finanzas personales, incluyendo gestión de gastos, ingresos, deudas, metas financieras y generación de reportes.
+Finance Control System es una api de gestión financiera personal desarrollada con Spring Boot. El sistema proporciona una solución integral para el seguimiento y control de finanzas personales, incluyendo gestión de gastos, ingresos, deudas, metas financieras y generación de reportes.
 
 ## Características Principales
 
